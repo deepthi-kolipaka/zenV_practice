@@ -4,14 +4,10 @@ const STORAGE_KEY = "zenv_notes";
 // Get all saved notes
 export function getNotes() {
     try {
-        const savedNotes = localStorage.getItem(STORAGE_KEY);
 
         if (!savedNotes) {
             return [];
         }
-
-        const notes = JSON.parse(savedNotes);
-
         return Array.isArray(notes) ? notes : [];
 
     } catch (error) {
